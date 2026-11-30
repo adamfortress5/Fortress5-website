@@ -55,6 +55,12 @@
     </script>
 
     <style>
+        :root {
+            --navy: #14243a;
+            --off-white: #f7f5f0;
+            --amber: #f5b942;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -65,7 +71,7 @@
             font-family: 'Inter', sans-serif;
             line-height: 1.6;
             color: #374151;
-            background: #fff;
+            background: var(--off-white);
         }
         
         .container {
@@ -138,30 +144,43 @@
         }
         
         .hero {
-            padding: 8rem 0 4rem;
-            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            padding: 9rem 0 4.5rem;
+            background: var(--navy);
             margin-top: 0;
             position: relative;
             overflow: hidden;
         }
         
         .hero-content {
-            text-align: center;
-            max-width: 800px;
-            margin: 0 auto;
+            min-width: 0;
         }
         
+        .hero-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+            align-items: center;
+            gap: clamp(1.5rem, 4vw, 3.5rem);
+        }
+
+        .hero-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 1rem;
+            border: 1px solid #526078;
+        }
+
         h1 {
-            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-size: clamp(2.5rem, 4.6vw, 3.85rem);
             font-weight: 700;
-            color: #1f2937;
+            color: white;
             margin-bottom: 1.5rem;
             line-height: 1.2;
         }
         
         .subtitle {
             font-size: 1.25rem;
-            color: #6b7280;
+            color: #d8e1ed;
             margin-bottom: 2rem;
             line-height: 1.6;
         }
@@ -169,53 +188,54 @@
         .hero-ctas {
             display: flex;
             gap: 1rem;
-            justify-content: center;
+            align-items: center;
             flex-wrap: wrap;
-            margin-bottom: 3rem;
+            margin-bottom: 1.5rem;
         }
         
         .btn-primary {
-            background: linear-gradient(135deg, #475569, #374151);
-            color: white;
-            padding: 1rem 2rem;
+            background: var(--amber);
+            color: var(--navy);
+            padding: 1rem 1.25rem;
             border-radius: 0.75rem;
+            text-align: center;
             text-decoration: none;
             font-weight: 600;
-            font-size: 1.1rem;
+            font-size: 1rem;
             transition: all 0.3s ease;
             box-shadow: 0 4px 6px -1px rgba(71, 85, 105, 0.3);
         }
         
         .btn-secondary {
-            background: white;
-            color: #374151;
-            padding: 1rem 2rem;
+            background: transparent;
+            color: white;
+            padding: calc(1rem - 1px) 1.25rem;
             border-radius: 0.75rem;
+            text-align: center;
             text-decoration: none;
             font-weight: 600;
-            font-size: 1.1rem;
-            border: 2px solid #d1d5db;
+            font-size: 1rem;
+            border: 1px solid #93a1b5;
             transition: all 0.3s ease;
         }
         
         .btn-primary:hover {
             transform: translateY(-2px);
             box-shadow: 0 10px 25px -3px rgba(71, 85, 105, 0.4);
-            background: linear-gradient(135deg, #374151, #1f2937);
+            background: #ffcc64;
         }
         
         .btn-secondary:hover {
-            border-color: #475569;
-            color: #475569;
+            border-color: white;
+            background: #263950;
             transform: translateY(-2px);
         }
         
         .trust-indicators {
             display: flex;
-            justify-content: center;
-            gap: 2rem;
+            gap: 0.5rem 1rem;
             flex-wrap: wrap;
-            color: #6b7280;
+            color: #d8e1ed;
             font-size: 0.9rem;
         }
         
@@ -306,7 +326,7 @@
         
         .industries {
             padding: 4rem 0;
-            background: #f8fafc;
+            background: #eeebe4;
         }
         
         .industries-grid {
@@ -363,7 +383,7 @@
         
         .cta-section {
             padding: 4rem 0;
-            background: linear-gradient(135deg, #1f2937, #374151);
+            background: var(--navy);
             color: white;
             text-align: center;
         }
@@ -436,7 +456,8 @@
         }
         
         footer {
-            background: #1f2937;
+            background: var(--navy);
+            border-top: 1px solid #526078;
             color: white;
             padding: 2rem 0;
             text-align: center;
@@ -636,6 +657,11 @@
                 padding: 6rem 0 3rem;
             }
             
+            .hero-layout {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 1.5rem;
+            }
+
             .hero h1 {
                 font-size: 2rem;
                 margin-bottom: 1rem;
@@ -745,6 +771,7 @@
         
         html {
             scroll-behavior: smooth;
+            scroll-padding-top: 6rem;
         }
         
         .fade-in {
@@ -799,7 +826,7 @@
     </header>
 
     <section class="hero" itemscope itemtype="https://schema.org/Service">
-        <div class="container">
+        <div class="container hero-layout">
             <div class="hero-content">
                 <h1 itemprop="name">Run a More Profitable Contracting Business</h1>
                 <p class="subtitle" itemprop="description">We help Metro Atlanta contractors automate daily work, improve net income, and understand what their business is worth. If a sale is on your mind, we can help you get ready.</p>
@@ -813,6 +840,9 @@
                     <span>✓ <a href="/service-areas/" style="color: inherit; text-decoration: none; border-bottom: 1px dotted currentColor;">Metro Atlanta Focused</a></span>
                 </div>
             </div>
+            <img class="hero-image" src="/contractors-reviewing-plans.webp"
+                 alt="Two contractors review a site plan at a paving jobsite"
+                 width="1200" height="800">
         </div>
     </section>
 
